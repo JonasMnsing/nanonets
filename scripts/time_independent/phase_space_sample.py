@@ -6,13 +6,13 @@ from nanonets.utils.voltages import uniform_sample
 
 # ─── Configuration ────────────────────────────────────────────────────────────────
 SELF_CAP    = 0.0
-N_VOLT      = 50000
-U_E         = 0.05
-VOLT        = np.linspace(-0.05,0.05,N_VOLT)
+N_VOLT      = 10000
+U_E         = 0.02
 GATE_VOLT   = [0.0]
+L           = 3
 TOPOLOGY    = {
-    "Nx": 3, "Ny": 3, "electrode_type" : ['constant','constant','constant','constant','constant','constant','constant','constant'],
-    "e_pos" : [[1,0],[0,0],[2,0],[0,1],[2,1],[0,2],[2,2],[1,2]]
+    "Nx": L, "Ny": L, "electrode_type" : ['constant','constant','constant','constant','constant','constant','constant','constant'],
+    "e_pos" : [[L//2,0],[0,0],[L-1,0],[0,L//2],[L-1,L//2],[0,L-1],[L-1,L-1],[L//2,L-1]]
 }
 
 # PATH and CPU count
@@ -34,11 +34,11 @@ def main():
         args = (volt_p, TOPOLOGY, OUTPUT_DIR)
         kwargs = {
             'net_kwargs': {
-                'add_to_path': f"_self_cap{SELF_CAP:.2f}",
+                'add_to_path': f"_self_cap{SELF_CAP:.2f}_part{i}",
                 'self_cap': SELF_CAP
             },
             'sim_kwargs': {
-                'save_th': 10,
+                'save_th': 100,
             }
         }
         tasks.append((args, kwargs))
